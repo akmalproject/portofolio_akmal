@@ -33,6 +33,8 @@ const PROJECTS = [
     previewType: "editorial",
     previewLabel: "2 Folder · View-Only",
     viewOnly: true,
+    thumbLeft: "preview-album.jpg",
+    thumbRight: "preview-sertifikat.jpg",
     tools: ["Canva", "Lightroom"],
     summary: "Tata letak kalender, buku album kenangan, dan sertifikat institusi dengan alur revisi terukur.",
     context: "Produksi cetak yang melibatkan banyak materi foto, data peserta, serta pengecekan akhir.",
@@ -58,6 +60,7 @@ const PROJECTS = [
     previewType: "video-folder",
     previewLabel: "Galeri Video · View-Only",
     viewOnly: true,
+    thumbImg: "preview-video-kajian.jpg",
     tools: ["CapCut"],
     summary: "Penyuntingan rekaman kajian menjadi klip ringkas dan arsip berdurasi penuh.",
     context: "Kebutuhan distribusi ulang materi kajian agar nyaman disimak di berbagai perangkat.",
@@ -102,6 +105,7 @@ const PROJECTS = [
     readonlyWeb: true,
     urlDisplay: "akmal-project · preview-umroh",
     liveUrl: "https://ali-tour.vercel.app/",
+    thumbImg: "preview-umroh.jpg",
     tools: ["Figma", "VS Code"],
     summary: "Landing page paket keberangkatan umroh, itinerary, dan alur konsultasi jamaah (mode lihat saja).",
     context: "Eksplorasi struktur informasi perjalanan ibadah yang ringkas dan mudah dipahami.",
@@ -125,6 +129,7 @@ const PROJECTS = [
     readonlyWeb: true,
     urlDisplay: "akmal-project · preview-lomba",
     liveUrl: "https://musabaqah-tahta-tuh.vercel.app/",
+    thumbImg: "preview-lomba.jpg",
     tools: ["Figma", "VS Code"],
     summary: "Portal informasi cabang lomba, jadwal, dan alur pendaftaran peserta internal sekolah (mode lihat saja).",
     context: "Mempermudah panitia dan siswa mengakses aturan serta jadwal kegiatan musabaqah.",
@@ -309,8 +314,6 @@ function buildSemi3DPreview(p) {
   }
 
   if (p.previewType === "editorial") {
-    const folder1 = p.items[0];
-    const folder2 = p.items[1];
     return `
       <div class="mockup-3d drive-dual-mock">
         <div class="browser-chrome">
@@ -321,14 +324,12 @@ function buildSemi3DPreview(p) {
         </div>
         <div class="drive-dual-grid">
           <div class="drive-mini-pane">
-            <span class="drive-pane-tag">Folder 1</span>
-            <iframe src="${folder1.embedUrl}" title="Preview ${folder1.label}" class="mini-drive-iframe" loading="lazy" tabindex="-1"></iframe>
-            <div class="mini-readonly-shield" aria-hidden="true"></div>
+            <span class="drive-pane-tag">Album &amp; Kalender</span>
+            <img src="${p.thumbLeft}" alt="Preview Album & Kalender" class="drive-static-contain" loading="lazy" decoding="async" />
           </div>
           <div class="drive-mini-pane">
-            <span class="drive-pane-tag">Folder 2</span>
-            <iframe src="${folder2.embedUrl}" title="Preview ${folder2.label}" class="mini-drive-iframe" loading="lazy" tabindex="-1"></iframe>
-            <div class="mini-readonly-shield" aria-hidden="true"></div>
+            <span class="drive-pane-tag">Sertifikat</span>
+            <img src="${p.thumbRight}" alt="Preview Sertifikat" class="drive-static-contain" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -336,7 +337,6 @@ function buildSemi3DPreview(p) {
   }
 
   if (p.previewType === "video-folder") {
-    const vidFolder = p.items[0];
     return `
       <div class="mockup-3d drive-video-mock">
         <div class="browser-chrome">
@@ -346,11 +346,10 @@ function buildSemi3DPreview(p) {
           <span class="browser-url">▶ Galeri Video Kajian · Drive</span>
         </div>
         <div class="browser-viewport drive-viewport-live">
-          <iframe src="${vidFolder.embedUrl}" title="Preview ${p.title}" class="mini-drive-iframe-wide" loading="lazy" tabindex="-1"></iframe>
+          <img src="${p.thumbImg}" alt="Preview ${p.title}" class="drive-static-contain" loading="lazy" decoding="async" />
           <div class="drive-video-badge-wrap" aria-hidden="true">
             <span class="play-prism-btn play-prism-sm">▶</span>
           </div>
-          <div class="mini-readonly-shield" aria-hidden="true"></div>
         </div>
       </div>
     `;
@@ -359,7 +358,7 @@ function buildSemi3DPreview(p) {
   if (p.previewType === "youtube-live") {
     return `
       <div class="mockup-3d">
-        <img src="${p.thumbUrl}" alt="Preview Live Streaming Kajian" class="yt-thumb-img" loading="lazy"
+        <img src="${p.thumbUrl}" alt="Preview Live Streaming Kajian" class="yt-thumb-img" loading="lazy" decoding="async"
           onerror="this.style.display='none';" />
         <div class="yt-overlay">
           <span class="live-dot-badge">● LIVE REPLAY</span>
@@ -379,8 +378,7 @@ function buildSemi3DPreview(p) {
           <span class="browser-url">🔒 ${p.urlDisplay}</span>
         </div>
         <div class="browser-viewport">
-          <iframe src="${p.liveUrl}" title="Preview ${p.title}" class="mini-live-iframe" loading="lazy" sandbox="allow-scripts allow-same-origin" tabindex="-1"></iframe>
-          <div class="mini-readonly-shield" aria-hidden="true"></div>
+          <img src="${p.thumbImg}" alt="Preview ${p.title}" class="local-preview-img" loading="lazy" decoding="async" />
         </div>
       </div>
     `;
@@ -668,94 +666,82 @@ if (menuToggle && navLinks) {
 }
 
 // =========================================================
-// Scroll-Up Design Graphics Engine
+// Scroll-Up Design Graphics Engine (rAF-Throttled, Zero Reflow)
 // =========================================================
 let lastScrollY = window.scrollY;
 let scrollUpHideTimer = null;
-let lastChartReplay = 0;
+let scrollTicking = false;
+let isScrollingUpActive = false;
 
-function replayVisibleDesignGraphics() {
-  const now = Date.now();
-  if (now - lastChartReplay < 1400) return;
-  lastChartReplay = now;
+function handleScrollFrame() {
+  scrollTicking = false;
+  const currentY = window.scrollY;
+  const delta = currentY - lastScrollY;
 
-  const chartPanel = document.querySelector(".design-chart-panel");
-  if (chartPanel) {
-    const rect = chartPanel.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      chartPanel.classList.remove("graphic-surge");
-      void chartPanel.offsetWidth;
-      chartPanel.classList.add("graphic-surge");
+  navbar.classList.toggle("scrolled", currentY > 24);
+  scrollUpDock.classList.toggle("visible", currentY > 240);
 
-      const fills = chartPanel.querySelectorAll(".chart-col-fill");
-      fills.forEach((fill) => {
-        fill.style.setProperty("--val", "8%");
-      });
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          fills.forEach((fill) => {
-            fill.style.setProperty("--val", fill.dataset.target + "%");
-          });
-        });
-      });
+  if (delta < -6 && currentY > 110) {
+    if (!isScrollingUpActive) {
+      isScrollingUpActive = true;
+      document.body.classList.add("scrolling-up");
     }
+    clearTimeout(scrollUpHideTimer);
+    scrollUpHideTimer = setTimeout(() => {
+      isScrollingUpActive = false;
+      document.body.classList.remove("scrolling-up");
+    }, 2400);
+  } else if (delta > 10 || currentY <= 60) {
+    if (isScrollingUpActive) {
+      isScrollingUpActive = false;
+      document.body.classList.remove("scrolling-up");
+    }
+    clearTimeout(scrollUpHideTimer);
   }
 
-  document.querySelectorAll(".scroll-up-graphic-card").forEach((card) => {
-    if (card === chartPanel) return;
-    const rect = card.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 60) {
-      card.classList.remove("graphic-surge");
-      void card.offsetWidth;
-      card.classList.add("graphic-surge");
-    }
-  });
-}
-
-function updateActiveNavLink() {
-  const sections = document.querySelectorAll("main section[id]");
-  const scrollPos = window.scrollY + 140;
-  let currentId = "home";
-
-  sections.forEach((sec) => {
-    if (scrollPos >= sec.offsetTop) {
-      currentId = sec.id;
-    }
-  });
-
-  document.querySelectorAll(".nav-links a").forEach((a) => {
-    const href = a.getAttribute("href");
-    a.classList.toggle("active", href === "#" + currentId);
-  });
+  lastScrollY = currentY;
 }
 
 window.addEventListener(
   "scroll",
   () => {
-    const currentY = window.scrollY;
-    const delta = currentY - lastScrollY;
-
-    navbar.classList.toggle("scrolled", currentY > 24);
-    scrollUpDock.classList.toggle("visible", currentY > 240);
-
-    if (delta < -5 && currentY > 90) {
-      document.body.classList.add("scrolling-up");
-      replayVisibleDesignGraphics();
-
-      clearTimeout(scrollUpHideTimer);
-      scrollUpHideTimer = setTimeout(() => {
-        document.body.classList.remove("scrolling-up");
-      }, 2800);
-    } else if (delta > 8 || currentY <= 60) {
-      document.body.classList.remove("scrolling-up");
-      clearTimeout(scrollUpHideTimer);
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(handleScrollFrame);
     }
-
-    lastScrollY = currentY;
-    updateActiveNavLink();
   },
   { passive: true }
 );
+
+// Zero-layout-read active nav highlighting using IntersectionObserver
+function initActiveNavObserver() {
+  const navMap = new Map();
+  document.querySelectorAll(".nav-links a").forEach((a) => {
+    const id = a.getAttribute("href").replace("#", "");
+    navMap.set(id, a);
+  });
+
+  const sections = document.querySelectorAll("main section[id]");
+  if (!("IntersectionObserver" in window) || !sections.length) return;
+
+  const setActive = (id) => {
+    navMap.forEach((link, key) => link.classList.toggle("active", key === id));
+  };
+  setActive("home");
+
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActive(entry.target.id);
+        }
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+  );
+
+  sections.forEach((sec) => navObserver.observe(sec));
+}
 
 scrollUpDock.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -774,7 +760,7 @@ function initSoftScrollReveal() {
     );
     items.forEach((el, idx) => {
       el.classList.add("reveal-item");
-      el.style.setProperty("--reveal-delay", `${Math.min(idx * 75, 360)}ms`);
+      el.style.setProperty("--reveal-delay", `${Math.min(idx * 65, 300)}ms`);
     });
   });
 
@@ -795,8 +781,8 @@ function initSoftScrollReveal() {
       });
     },
     {
-      threshold: 0.1,
-      rootMargin: "0px 0px -60px 0px"
+      threshold: 0.08,
+      rootMargin: "0px 0px -40px 0px"
     }
   );
 
@@ -816,4 +802,4 @@ function initSoftScrollReveal() {
 renderSkills();
 renderProjects();
 initSoftScrollReveal();
-updateActiveNavLink();
+initActiveNavObserver();
