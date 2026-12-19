@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <!-- Reusable Brand Social SVG Symbols -->
@@ -285,29 +285,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Technical Skills &amp; Grafik Desain</p>
-            <h2>My Skills &amp; 3D Creative Tools</h2>
+            <p class="eyebrow">Technical Skills</p>
+            <h2>My Skills &amp; Tools</h2>
           </div>
-          <span class="scroll-graphic-pill glass-prism">
-            <span class="sg-dot"></span> Scroll Up untuk Animasi Grafik
-          </span>
         </div>
-
-        <!-- Visual Design Chart Banner (Animates dynamically on Scroll Up) -->
-        <div class="design-chart-panel glass-prism scroll-up-graphic-card">
-          <div class="chart-header">
-            <div>
-              <strong>Grafik Kompetensi Desain &amp; Produksi</strong>
-              <p>Distribusi keahlian kreatif, produksi live kajian, dan pengembangan web prototipe.</p>
-            </div>
-            <div class="chart-legend">
-              <span><i class="dot-blue"></i> Core Blue</span>
-              <span><i class="dot-gold"></i> Gold Highlight</span>
-            </div>
-          </div>
-          <div id="skillsChartBars" class="chart-columns"></div>
-        </div>
-
         <div id="skillsGrid" class="skills-grid"></div>
       </div>
     </section>
@@ -579,6 +560,22 @@
     <article id="modalBody"></article>
   </dialog>
 
+  <!-- Full-Screen View-Only Website Preview Modal (Zero Clicks / Zero WhatsApp) -->
+  <dialog id="fullWebModal" class="full-web-modal">
+    <div class="full-web-topbar">
+      <div class="full-web-meta">
+        <strong id="fullWebTitle">Preview Website</strong>
+        <span class="full-web-lock">🔒 Mode Lihat Saja · Klik &amp; WhatsApp Dinonaktifkan</span>
+      </div>
+      <button type="button" id="closeFullWebModal" class="btn btn-primary btn-sm">✕ Tutup Halaman Penuh</button>
+    </div>
+    <div id="fullWebBody" class="full-web-body">
+      <div class="full-web-canvas">
+        <img id="fullWebImg" src="" alt="Preview Halaman Penuh" draggable="false" />
+      </div>
+    </div>
+  </dialog>
+
   <!-- Interactive Transparent-Background Profile Pop-Up Modal -->
   <dialog id="profilePopupModal" class="profile-modal">
     <div class="profile-popup-shell" id="profilePopupShell">
@@ -672,6 +669,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

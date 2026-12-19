@@ -100,21 +100,21 @@ const PROJECTS = [
     category: "web",
     status: "View-Only Preview",
     previewType: "web-readonly",
-    previewLabel: "View-Only",
+    previewLabel: "Full-Page · View-Only",
     viewOnly: true,
     readonlyWeb: true,
     urlDisplay: "akmal-project · preview-umroh",
-    liveUrl: "https://ali-tour.vercel.app/",
     thumbImg: "preview-umroh.jpg",
+    fullPageImg: "fullpage-umroh.jpg",
     tools: ["Figma", "VS Code"],
     summary: "Landing page paket keberangkatan umroh, itinerary, dan alur konsultasi jamaah (mode lihat saja).",
     context: "Eksplorasi struktur informasi perjalanan ibadah yang ringkas dan mudah dipahami.",
     process: "Wireframe di Figma lalu implementasi bertahap di VS Code hingga tahap pratinjau.",
-    result: "Tampilan website dapat dilihat langsung dalam mode preview tanpa akses klik eksternal.",
+    result: "Tampilan halaman penuh dapat dilihat & di-scroll dari atas sampai footer tanpa akses klik WhatsApp.",
     items: [
       {
-        label: "Preview Website Umroh",
-        embedUrl: "https://ali-tour.vercel.app/",
+        label: "Preview Halaman Penuh",
+        fullPageImg: "fullpage-umroh.jpg",
         readonlyWeb: true
       }
     ]
@@ -124,21 +124,21 @@ const PROJECTS = [
     category: "web",
     status: "View-Only Preview",
     previewType: "web-readonly",
-    previewLabel: "View-Only",
+    previewLabel: "Full-Page · View-Only",
     viewOnly: true,
     readonlyWeb: true,
     urlDisplay: "akmal-project · preview-lomba",
-    liveUrl: "https://musabaqah-tahta-tuh.vercel.app/",
     thumbImg: "preview-lomba.jpg",
+    fullPageImg: "fullpage-lomba.jpg",
     tools: ["Figma", "VS Code"],
     summary: "Portal informasi cabang lomba, jadwal, dan alur pendaftaran peserta internal sekolah (mode lihat saja).",
     context: "Mempermudah panitia dan siswa mengakses aturan serta jadwal kegiatan musabaqah.",
     process: "Pemetaan alur navigasi, desain komponen halaman, dan penyusunan tampilan responsif.",
-    result: "Portal lomba tampil informatif dan dapat dilihat langsung dalam mode preview non-interaktif.",
+    result: "Portal lomba dapat dilihat halaman penuh dari atas sampai footer tanpa akses klik link/WhatsApp.",
     items: [
       {
-        label: "Preview Website Lomba",
-        embedUrl: "https://musabaqah-tahta-tuh.vercel.app/",
+        label: "Preview Halaman Penuh",
+        fullPageImg: "fullpage-lomba.jpg",
         readonlyWeb: true
       }
     ]
@@ -170,8 +170,9 @@ const SKILLS = [
   {
     name: "Canva",
     key: "canva",
-    level: "Core",
-    percent: 85,
+    badge: "Core / Daily Use",
+    badgeType: "core",
+    desc: "Poster, kalender, buku album kenangan & sertifikat siap cetak",
     svg: `
       <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M32.4 30.8C30.4 33.9 27 36.2 22.9 36.2C16.7 36.2 12.6 31.3 12.6 24.4C12.6 16.9 17.5 11.4 24.2 11.4C28.1 11.4 31.4 13.4 32.5 16.4C33 17.7 32.1 19 30.8 19.3C29.4 19.6 28.4 18.7 27.9 17.6C27.2 16 25.8 15.2 24.1 15.2C19.9 15.2 17.2 19 17.2 24.2C17.2 29.1 19.8 32.3 23.6 32.3C26.1 32.3 28.2 30.8 29.5 28.7C30.2 27.5 31.6 27.3 32.5 28C33.3 28.6 33.2 29.6 32.4 30.8Z" fill="#FFFFFF"/>
@@ -181,20 +182,20 @@ const SKILLS = [
   {
     name: "PixelLab",
     key: "pixellab",
-    level: "Core",
-    percent: 80,
+    badge: "Core / Daily Use",
+    badgeType: "core",
+    desc: "Tipografi poster, badge & aset grafis cepat",
     svg: `
       <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 37V11H26.2C31.8 11 35.4 14.2 35.4 19.2C35.4 24.2 31.8 27.5 26.2 27.5H20.6V37H15ZM20.6 22.7H25.7C28.4 22.7 29.9 21.3 29.9 19.2C29.9 17.1 28.4 15.7 25.7 15.7H20.6V22.7Z" fill="#FFFFFF"/>
-        <rect x="29" y="29" width="7" height="7" rx="1.8" fill="#FDE68A"/>
-        <rect x="24" y="32" width="4" height="4" rx="1" fill="#93C5FD"/>
+        <path d="M16 37V11H26.4C31.8 11 35.2 14.2 35.2 19.2C35.2 24.2 31.8 27.4 26.4 27.4H21.2V37H16ZM21.2 23H25.9C28.5 23 30 21.5 30 19.2C30 16.9 28.5 15.4 25.9 15.4H21.2V23Z" fill="none" stroke="#E0F2FE" stroke-width="2.4" stroke-linejoin="round"/>
       </svg>`
   },
   {
     name: "Lightroom",
     key: "lightroom",
-    level: "Core",
-    percent: 75,
+    badge: "Core / Daily Use",
+    badgeType: "core",
+    desc: "Color grading dokumentasi foto & penyamaan tone album",
     svg: `
       <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <text x="24" y="32" text-anchor="middle" fill="#38BDF8" font-family="Montserrat, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">Lr</text>
@@ -203,8 +204,9 @@ const SKILLS = [
   {
     name: "CapCut",
     key: "capcut",
-    level: "Core",
-    percent: 85,
+    badge: "Core / Daily Use",
+    badgeType: "core",
+    desc: "Editing video kajian, pacing, audio & subtitle",
     svg: `
       <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M12 16.5L36 29.5C37.2 30.2 37.2 31.9 36 32.6L32 34.8C30.8 35.4 29.3 35.3 28.2 34.6L11 24.4" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -214,8 +216,9 @@ const SKILLS = [
   {
     name: "Figma",
     key: "figma",
-    level: "Growing",
-    percent: 70,
+    badge: "Growing / Prototype",
+    badgeType: "growing",
+    desc: "Wireframe & struktur layout web (umroh, lomba, absensi)",
     svg: `
       <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M18 10H24V20H18C15.2 20 13 17.8 13 15C13 12.2 15.2 10 18 10Z" fill="#F24E1E"/>
@@ -228,8 +231,9 @@ const SKILLS = [
   {
     name: "VS Code",
     key: "vscode",
-    level: "Growing",
-    percent: 65,
+    badge: "Growing / Prototype",
+    badgeType: "growing",
+    desc: "Implementasi bertahap landing page & prototipe web",
     svg: `
       <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M33.8 9.2L18.2 23.8L12.6 19.4L9.5 21.2V26.8L12.6 28.6L18.2 24.2L33.8 38.8L38.8 36.2V11.8L33.8 9.2Z" fill="#29B6F6"/>
@@ -241,9 +245,12 @@ const SKILLS = [
 
 const projectsGrid = document.getElementById("projectsGrid");
 const skillsGrid = document.getElementById("skillsGrid");
-const skillsChartBars = document.getElementById("skillsChartBars");
 const modal = document.getElementById("projectModal");
 const modalBody = document.getElementById("modalBody");
+const fullWebModal = document.getElementById("fullWebModal");
+const fullWebTitle = document.getElementById("fullWebTitle");
+const fullWebImg = document.getElementById("fullWebImg");
+const fullWebBody = document.getElementById("fullWebBody");
 const profileModal = document.getElementById("profilePopupModal");
 const profileShell = document.getElementById("profilePopupShell");
 const igPickerModal = document.getElementById("igPickerModal");
@@ -259,29 +266,15 @@ function showToast(msg) {
 }
 
 function renderSkills() {
-  skillsChartBars.innerHTML = SKILLS.map((s) => `
-    <div class="chart-col">
-      <div class="skill-logo-3d skill-logo-sm logo-${s.key}" aria-hidden="true">${s.svg}</div>
-      <div class="chart-col-track">
-        <div class="chart-col-fill" data-target="${s.percent}" style="--val:${s.percent}%">
-          <span>${s.percent}%</span>
-        </div>
-      </div>
-      <span class="chart-col-label">${s.name}</span>
-    </div>
-  `).join("");
-
   skillsGrid.innerHTML = SKILLS.map((s, idx) => `
-    <article class="skill-card glass-prism scroll-up-graphic-card reveal-item" style="--reveal-delay:${idx * 70}ms">
-      <div class="skill-logo-3d logo-${s.key}" aria-hidden="true">${s.svg}</div>
-      <div class="skill-card-content">
-        <div class="skill-top">
-          <strong>${s.name}</strong>
-          <span>${s.level} · ${s.percent}%</span>
-        </div>
-        <div class="progress">
-          <div data-target="${s.percent}" style="width:${s.percent}%"></div>
-        </div>
+    <article class="skill-card glass-prism reveal-item" style="--reveal-delay:${idx * 55}ms">
+      <div class="skill-card-head">
+        <div class="skill-logo-3d logo-${s.key}" aria-hidden="true">${s.svg}</div>
+        <span class="skill-pill pill-${s.badgeType}">${s.badge}</span>
+      </div>
+      <div class="skill-card-copy">
+        <h3>${s.name}</h3>
+        <p>${s.desc}</p>
       </div>
     </article>
   `).join("");
@@ -421,11 +414,14 @@ function openProjectModal(item) {
     ? `<img id="modalViewerImg" src="${firstItem.imageSrc}" alt="${item.title}" />`
     : isReadonlyWeb
       ? `<div class="readonly-web-scroller">
-          <iframe id="modalViewerFrame" class="readonly-web-iframe" src="${firstItem.embedUrl}" title="${item.title} (View-Only)" sandbox="allow-scripts allow-same-origin" tabindex="-1" loading="lazy"></iframe>
-          <div class="viewer-readonly-shield" aria-hidden="true"></div>
+          <img class="readonly-web-img" src="${firstItem.fullPageImg}" alt="${item.title} (Halaman Penuh View-Only)" draggable="false" />
         </div>
-        <span class="readonly-floating-hint">🔒 Preview Lihat Saja · Klik &amp; WhatsApp Dinonaktifkan · Scroll untuk melihat</span>`
+        <span class="readonly-floating-hint">🔒 Scroll untuk lihat · Klik &amp; WhatsApp Dinonaktifkan</span>`
       : `<iframe id="modalViewerFrame" src="${firstItem.embedUrl}" title="${item.title}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+
+  const fullScreenBtnHtml = isReadonlyWeb
+    ? `<button type="button" id="openFullWebBtn" class="btn btn-primary btn-sm">⛶ Lihat Halaman Penuh (View-Only)</button>`
+    : "";
 
   const actionLinksHtml = item.items
     .filter((sub) => sub.openUrl)
@@ -436,7 +432,7 @@ function openProjectModal(item) {
     .join("");
 
   const viewOnlyText = isReadonlyWeb
-    ? "🔒 Mode Lihat Saja (Klik &amp; Link Dinonaktifkan)"
+    ? "🔒 Mode Lihat Saja (Klik &amp; WhatsApp Dinonaktifkan)"
     : "🔒 Mode Lihat Saja (View-Only)";
 
   modalBody.innerHTML = `
@@ -462,10 +458,22 @@ function openProjectModal(item) {
       </div>
     </div>
     <div class="modal-links-row">
+      ${fullScreenBtnHtml}
       ${actionLinksHtml}
       <button type="button" id="closeModalFooterBtn" class="btn btn-ghost btn-sm">Tutup Preview</button>
     </div>
   `;
+
+  const openFullBtn = document.getElementById("openFullWebBtn");
+  if (openFullBtn && firstItem.fullPageImg) {
+    openFullBtn.addEventListener("click", () => {
+      fullWebTitle.textContent = item.title;
+      fullWebImg.src = firstItem.fullPageImg;
+      fullWebImg.alt = `${item.title} — Preview Halaman Penuh View-Only`;
+      fullWebBody.scrollTop = 0;
+      fullWebModal.showModal();
+    });
+  }
 
   // Wire viewer switcher tabs (e.g., Poster 1/2 or Folder 1/2)
   modalBody.querySelectorAll(".viewer-tab-btn").forEach((btn) => {
@@ -560,6 +568,12 @@ modal.addEventListener("click", (e) => {
 });
 modal.addEventListener("cancel", () => {
   modalBody.innerHTML = "";
+});
+
+// Full-Screen View-Only Website Preview Modal close
+document.getElementById("closeFullWebModal").addEventListener("click", () => fullWebModal.close());
+fullWebModal.addEventListener("click", (e) => {
+  if (e.target === fullWebModal) fullWebModal.close();
 });
 
 // Unified Instagram 2-Account Picker Pop-Up
