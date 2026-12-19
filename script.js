@@ -490,8 +490,9 @@ function openProjectModal(item) {
 
 function renderProjects(filter = "all") {
   const list = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const alreadyShown = document.documentElement.classList.contains("js-reveal-ready");
   projectsGrid.innerHTML = list.map((p, i) => `
-    <article class="project-card glass-prism scroll-up-graphic-card reveal-item" data-index="${i}" style="--reveal-delay:${i * 75}ms">
+    <article class="project-card glass-prism scroll-up-graphic-card reveal-item ${alreadyShown ? "is-shown" : ""}" data-index="${i}" style="--reveal-delay:${Math.min(i * 45, 180)}ms">
       <div class="project-stage-3d">
         <div class="project-stage-top">
           <span class="status-pill">${p.status}</span>
@@ -748,24 +749,29 @@ scrollUpDock.addEventListener("click", () => {
 });
 
 // =========================================================
-// Gentle Scroll-Reveal for Subsequent Sections
+// Gentle Scroll-Reveal (Per-Item Observer + Fast-Scroll Safety)
 // =========================================================
 function initSoftScrollReveal() {
   const sections = document.querySelectorAll(".reveal-section");
   if (!sections.length) return;
 
+  const allItems = [];
   sections.forEach((sec) => {
     const items = sec.querySelectorAll(
-      ".design-chart-panel, .info-card, .org-box, .about-growth-note, .service-card, .quote-card, .contact-item, .contact-form"
+      ".section-head, .design-chart-panel, .project-card, .skill-card, .about-photo-stage, .info-card, .org-box, .about-growth-note, .service-card, .quote-card, .cta-inner, .contact-item, .contact-form, .footer-inner"
     );
     items.forEach((el, idx) => {
+      if (el.parentElement && el.parentElement.closest(".reveal-item")) return;
       el.classList.add("reveal-item");
-      el.style.setProperty("--reveal-delay", `${Math.min(idx * 65, 300)}ms`);
+      const maxDelay = window.innerWidth <= 860 ? 90 : 210;
+      const step = window.innerWidth <= 860 ? 30 : 50;
+      el.style.setProperty("--reveal-delay", `${Math.min((idx % 4) * step, maxDelay)}ms`);
+      allItems.push(el);
     });
   });
 
   if (!("IntersectionObserver" in window)) {
-    sections.forEach((sec) => sec.classList.add("is-visible"));
+    allItems.forEach((el) => el.classList.add("is-shown"));
     return;
   }
 
@@ -775,25 +781,54 @@ function initSoftScrollReveal() {
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+          entry.target.classList.add("is-shown");
           observer.unobserve(entry.target);
         }
       });
     },
     {
-      threshold: 0.08,
-      rootMargin: "0px 0px -40px 0px"
+      threshold: 0,
+      rootMargin: "0px 0px 90px 0px"
     }
   );
 
-  sections.forEach((sec) => observer.observe(sec));
+  allItems.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 60) {
+      el.classList.add("is-shown");
+    } else {
+      observer.observe(el);
+    }
+  });
+
+  // Safety sweep after fast mobile flick-scrolls so no item ever stays invisible
+  let sweepTimer = null;
+  window.addEventListener(
+    "scroll",
+    () => {
+      clearTimeout(sweepTimer);
+      sweepTimer = setTimeout(() => {
+        const limit = window.innerHeight + 120;
+        document.querySelectorAll(".reveal-item:not(.is-shown)").forEach((el) => {
+          if (el.getBoundingClientRect().top < limit) {
+            el.classList.add("is-shown");
+            observer.unobserve(el);
+          }
+        });
+      }, 120);
+    },
+    { passive: true }
+  );
 
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", () => {
       const id = anchor.getAttribute("href").slice(1);
       const target = document.getElementById(id);
-      if (target && target.classList.contains("reveal-section")) {
-        target.classList.add("is-visible");
+      if (target) {
+        target.querySelectorAll(".reveal-item").forEach((el) => {
+          el.classList.add("is-shown");
+          observer.unobserve(el);
+        });
       }
     });
   });
