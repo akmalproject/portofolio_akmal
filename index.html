@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akmal Project · Muhammad Akmal — Portofolio</title>
+  <meta name="description" content="Portofolio resmi Akmal Project · Muhammad Akmal — Creative Designer, Kajian Live Cameraman, Media Coordinator, & Web Prototype." />
+  <meta name="author" content="Muhammad Akmal" />
+  <meta name="theme-color" content="#07152e" />
+
+  <!-- Favicon Logo Akmal Project -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="og-preview.jpg" />
+
+  <!-- Open Graph / WhatsApp / Facebook / Instagram / Telegram Link Preview -->
+  <!-- Catatan: setelah dipublikasikan ke Vercel/Netlify/GitHub Pages, ganti "og-preview.jpg" di bawah dengan URL lengkap https://domain-kamu/og-preview.jpg agar preview muncul optimal di WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Akmal Project" />
+  <meta property="og:title" content="Akmal Project · Muhammad Akmal — Portofolio" />
+  <meta property="og:description" content="Creative Designer, Kajian Live Cameraman &amp; Media Coordinator. Lihat karya desain poster, kalender, album, video kajian, live streaming, dan web prototipe." />
+  <meta property="og:image" content="og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Akmal Project · Portofolio Muhammad Akmal" />
+
+  <!-- Twitter / X Large Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Akmal Project · Muhammad Akmal — Portofolio" />
+  <meta name="twitter:description" content="Creative Designer, Kajian Live Cameraman &amp; Media Coordinator. Lihat karya desain, live kajian, dan web prototipe Akmal Project." />
+  <meta name="twitter:image" content="og-preview.jpg" />
+  <meta name="twitter:image:alt" content="Akmal Project · Portofolio Muhammad Akmal" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Reusable Brand Social SVG Symbols -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="igBrandGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#feda75" />
+        <stop offset="28%" stop-color="#fa7e1e" />
+        <stop offset="56%" stop-color="#d62976" />
+        <stop offset="82%" stop-color="#962fbf" />
+        <stop offset="100%" stop-color="#4f5bd5" />
+      </linearGradient>
+    </defs>
+
+    <!-- WhatsApp Logo -->
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.97.57 3.88 1.65 5.51L2 22l4.64-1.61A9.96 9.96 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2Zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.64-3.06-1.32-5.06-4.41-5.21-4.61-.15-.2-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.55.28-.31.61-.38.82-.38.2 0 .41 0 .59.01.19.01.45-.07.7.53.25.61.87 2.12.95 2.28.08.15.13.33.03.53-.1.2-.15.33-.31.51-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.31 1.7 2.12 1.17 1.04 2.15 1.36 2.46 1.52.31.15.48.13.66-.08.18-.2.76-.89.96-1.2.2-.3.41-.25.69-.15.28.1 1.78.84 2.09.99.31.15.51.23.59.35.08.13.08.74-.17 1.44Z"/>
+    </symbol>
+
+    <!-- Instagram Logo -->
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="currentColor" stroke-width="2.1" />
+      <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.1" />
+      <circle cx="17.4" cy="6.6" r="1.35" fill="currentColor" />
+    </symbol>
+
+    <!-- Email Logo -->
+    <symbol id="icon-email" viewBox="0 0 24 24">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+
+    <!-- YouTube Logo -->
+    <symbol id="icon-youtube" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.92 4.75 12 4.75 12 4.75s-5.92 0-7.64.49a2.75 2.75 0 0 0-1.94 1.95C1.93 8.92 1.93 12 1.93 12s0 3.08.49 4.81a2.75 2.75 0 0 0 1.94 1.95c1.72.49 7.64.49 7.64.49s5.92 0 7.64-.49a2.75 2.75 0 0 0 1.94-1.95c.49-1.73.49-4.81.49-4.81s0-3.08-.49-4.81ZM10 15.15V8.85L15.45 12 10 15.15Z"/>
+    </symbol>
+  </svg>
+
+  <!-- Transparent Glassprism Ambient Background -->
+  <div class="prism-bg" aria-hidden="true">
+    <div class="prism-orb orb-blue-1"></div>
+    <div class="prism-orb orb-gold-1"></div>
+    <div class="prism-orb orb-blue-2"></div>
+    <div class="prism-orb orb-gold-2"></div>
+    <div class="prism-beam beam-1"></div>
+    <div class="prism-beam beam-2"></div>
+    <div class="prism-grid"></div>
+  </div>
+
+  <!-- Dynamic Design Graphics Layer (Appears on Scroll Up) -->
+  <div id="scrollUpGraphics" class="scroll-up-graphics" aria-hidden="true">
+    <div class="sg-piece sg-left-top">
+      <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sgGrad1" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#60A5FA" />
+            <stop offset="55%" stop-color="#F5D073" />
+            <stop offset="100%" stop-color="#2563EB" />
+          </linearGradient>
+        </defs>
+        <polygon points="90,12 162,54 162,126 90,168 18,126 18,54" stroke="url(#sgGrad1)" stroke-width="1.6" fill="rgba(37,99,235,0.08)" />
+        <polygon points="90,32 144,63 144,117 90,148 36,117 36,63" stroke="rgba(245,208,115,0.65)" stroke-width="1.2" stroke-dasharray="5 4" fill="rgba(212,175,55,0.06)" />
+        <circle cx="90" cy="90" r="34" stroke="url(#sgGrad1)" stroke-width="1.4" />
+        <path d="M90 12V168M18 54L162 126M162 54L18 126" stroke="rgba(147,197,253,0.28)" stroke-width="1" />
+        <circle cx="90" cy="12" r="4" fill="#F5D073" />
+        <circle cx="162" cy="126" r="4" fill="#60A5FA" />
+        <circle cx="18" cy="126" r="4" fill="#F5D073" />
+      </svg>
+      <span class="sg-label">DESIGN PRISM</span>
+    </div>
+
+    <div class="sg-piece sg-right-mid">
+      <svg viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sgGrad2" x1="0" y1="150" x2="210" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2563EB" />
+            <stop offset="50%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#F5D073" />
+          </linearGradient>
+        </defs>
+        <rect x="14" y="16" width="182" height="118" rx="16" fill="rgba(9,24,52,0.45)" stroke="rgba(245,208,115,0.4)" stroke-width="1.2" />
+        <path d="M28 106 C58 98, 68 54, 102 68 C134 80, 146 34, 182 40" stroke="url(#sgGrad2)" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M28 106 C58 98, 68 54, 102 68 C134 80, 146 34, 182 40 L182 118 L28 118 Z" fill="url(#sgGrad2)" fill-opacity="0.14" />
+        <line x1="68" y1="54" x2="102" y2="68" stroke="#F5D073" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="102" cy="68" r="4.5" fill="#F5D073" />
+        <circle cx="182" cy="40" r="5" fill="#60A5FA" stroke="#F5D073" stroke-width="1.5" />
+        <rect x="30" y="28" width="44" height="6" rx="3" fill="rgba(245,208,115,0.6)" />
+        <rect x="30" y="40" width="28" height="4" rx="2" fill="rgba(147,197,253,0.45)" />
+      </svg>
+      <span class="sg-label">CREATIVE FLOW</span>
+    </div>
+
+    <div class="sg-piece sg-left-bottom">
+      <div class="sg-bars">
+        <span style="--h: 42%"></span>
+        <span style="--h: 82%"></span>
+        <span style="--h: 60%"></span>
+        <span style="--h: 95%"></span>
+        <span style="--h: 70%"></span>
+      </div>
+      <span class="sg-label">VISUAL · LIVE</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Akmal Project Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="apBlueGold" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="45%" stop-color="#2563EB" />
+                <stop offset="100%" stop-color="#F5D073" />
+              </linearGradient>
+              <linearGradient id="apGold" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEF08A" />
+                <stop offset="50%" stop-color="#E6BE58" />
+                <stop offset="100%" stop-color="#B47B14" />
+              </linearGradient>
+            </defs>
+            <polygon class="logo-hex" points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="rgba(15, 36, 74, 0.72)" stroke="url(#apBlueGold)" stroke-width="2.4" />
+            <circle class="logo-orbit" cx="32" cy="32" r="24" stroke="url(#apGold)" stroke-width="1.2" stroke-dasharray="14 10 4 10" opacity="0.85" />
+            <path d="M18 45L28.5 18L36 37" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M22 36.5H33.5" stroke="url(#apGold)" stroke-width="3" stroke-linecap="round" />
+            <path d="M35.5 45V19H43C47.2 19 49.5 21.3 49.5 24.8C49.5 28.4 47.2 30.8 43 30.8H35.5" stroke="url(#apGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="49" cy="14" r="2.6" fill="#FEF08A" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-title">AKMAL <span class="brand-gold">PROJECT</span></span>
+          <span class="brand-sub">Creative · Media · Web</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="openProfileBtnNav" class="btn btn-glass btn-sm">Profil</button>
+        <a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Buka Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            Welcome to Akmal Project
+          </div>
+          <h1>Hi, I'm <span class="gradient-name">Muhammad Akmal</span></h1>
+          <p class="subtitle">Creative Designer, Kajian Live Cameraman &amp; Media Coordinator</p>
+          <p class="desc">
+            Berpengalaman dalam desain poster, kalender, buku album kenangan, sertifikat, editing video kajian,
+            dokumentasi foto-video, serta kameramen live streaming kajian. Sedang mengembangkan web umroh,
+            website lomba internal sekolah, dan web apk absensi kajian.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View My Work →</a>
+            <button type="button" id="openProfilePopupBtn" class="btn btn-gold-glass">✨ Pop-Up Profil</button>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+
+          <!-- Unified Icon-Only Social Bar (WhatsApp, Instagram, Email, YouTube) -->
+          <div class="social-icon-bar" aria-label="Akun Media Sosial & Kontak">
+            <a href="https://wa.me/628138995093" target="_blank" rel="noopener" class="social-logo-btn social-wa" aria-label="WhatsApp" data-tooltip="WhatsApp">
+              <svg><use href="#icon-whatsapp" /></svg>
+            </a>
+            <button type="button" class="social-logo-btn social-ig ig-picker-trigger" aria-label="Instagram" data-tooltip="Instagram">
+              <svg><use href="#icon-instagram" /></svg>
+            </button>
+            <a href="mailto:akmalproject24@gmail.com" class="social-logo-btn social-mail" aria-label="Email" data-tooltip="Email">
+              <svg><use href="#icon-email" /></svg>
+            </a>
+            <a href="https://www.youtube.com/@akmal.project" target="_blank" rel="noopener" class="social-logo-btn social-yt" aria-label="YouTube" data-tooltip="YouTube">
+              <svg><use href="#icon-youtube" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pop-Out Cutout Profile Portrait (No Background) -->
+        <div class="hero-media">
+          <div class="profile-popup-stage" id="heroProfileTrigger" role="button" tabindex="0" aria-label="Klik untuk membuka pop-up profil Muhammad Akmal">
+            <div class="prism-halo-ring ring-outer"></div>
+            <div class="prism-halo-ring ring-inner"></div>
+            <div class="prism-pedestal glass-prism">
+              <div class="pedestal-glow"></div>
+              <div class="pedestal-grid"></div>
+              <span class="pedestal-tag">AKMAL PROJECT</span>
+            </div>
+            <img
+              src="profile-akmal.png"
+              alt="Foto profil Muhammad Akmal tanpa background"
+              class="profile-cutout-img"
+            />
+            <div class="popup-hint-badge glass-prism">
+              <span class="hint-spark">✦</span> Klik Pop-Up Profil
+            </div>
+          </div>
+
+          <div class="floating-note glass-prism">
+            <strong>Kajian &amp; Editorial</strong>
+            <span>Print-ready · Live · Web WIP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects + Semi-3D Karya Previews -->
+    <section id="projects" class="section scroll-section reveal-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">My Selected Work · Semi-3D Showcase</p>
+            <h2>Featured Projects</h2>
+          </div>
+          <div class="filter-tabs glass-prism" role="tablist" aria-label="Filter proyek">
+            <button type="button" class="tab active" data-filter="all">All</button>
+            <button type="button" class="tab" data-filter="design">Design &amp; Print</button>
+            <button type="button" class="tab" data-filter="media">Video, Foto &amp; Live</button>
+            <button type="button" class="tab" data-filter="web">Web (WIP)</button>
+          </div>
+        </div>
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Technical Skills & 3D App Logos -->
+    <section id="skills" class="section section-alt scroll-section reveal-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Technical Skills &amp; Grafik Desain</p>
+            <h2>My Skills &amp; 3D Creative Tools</h2>
+          </div>
+          <span class="scroll-graphic-pill glass-prism">
+            <span class="sg-dot"></span> Scroll Up untuk Animasi Grafik
+          </span>
+        </div>
+
+        <!-- Visual Design Chart Banner (Animates dynamically on Scroll Up) -->
+        <div class="design-chart-panel glass-prism scroll-up-graphic-card">
+          <div class="chart-header">
+            <div>
+              <strong>Grafik Kompetensi Desain &amp; Produksi</strong>
+              <p>Distribusi keahlian kreatif, produksi live kajian, dan pengembangan web prototipe.</p>
+            </div>
+            <div class="chart-legend">
+              <span><i class="dot-blue"></i> Core Blue</span>
+              <span><i class="dot-gold"></i> Gold Highlight</span>
+            </div>
+          </div>
+          <div id="skillsChartBars" class="chart-columns"></div>
+        </div>
+
+        <div id="skillsGrid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- About Me & Biodata -->
+    <section id="about" class="section scroll-section reveal-section">
+      <div class="container about-grid">
+        <div class="about-photo-stage" id="aboutProfileTrigger" role="button" tabindex="0" aria-label="Lihat pop-up foto profil">
+          <div class="about-prism-card glass-prism">
+            <div class="about-prism-aura"></div>
+          </div>
+          <img src="profile-akmal.png" alt="Muhammad Akmal" class="about-cutout-img" />
+          <div class="about-badge glass-prism">
+            <span>✦ Muhammad Akmal</span>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <p class="eyebrow">Get to Know Me</p>
+          <h2>About Me &amp; Biodata</h2>
+          <p class="desc">
+            Saya Muhammad Akmal, berdomisili di Bekasi, terbiasa mengawal kebutuhan visual dan koordinasi proyek
+            dari brief hingga rilis—mulai dari poster, kalender, buku album, sertifikat, editing video kajian,
+            hingga kameramen live streaming kajian. Di sisi teknis web, saya terus bertumbuh lewat wireframe di
+            Figma dan implementasi di VS Code.
+          </p>
+          <p class="desc about-growth-note glass-prism">
+            <span class="growth-spark">✦</span>
+            <span>
+              Saya sadar bahwa saya <strong>masih dalam proses belajar</strong> dan memiliki semangat tinggi untuk
+              <strong>terus berkembang serta meng-upgrade skill</strong>—baik di bidang desain kreatif, produksi media,
+              maupun pengembangan web agar selalu siap menghadirkan karya yang lebih matang dan berdampak.
+            </span>
+          </p>
+
+          <div class="info-cards">
+            <div class="info-card glass-prism">
+              <small>Tempat, Tanggal Lahir</small>
+              <strong>Pangkalan Bun, 24 Juli 2002</strong>
+            </div>
+            <div class="info-card glass-prism">
+              <small>Lulusan</small>
+              <strong>Pondok Pesantren Imam Bukhari</strong>
+            </div>
+            <div class="info-card glass-prism">
+              <small>Domisili</small>
+              <strong>Bekasi, Indonesia</strong>
+            </div>
+            <div class="info-card glass-prism">
+              <small>Focus</small>
+              <strong>Visual, Live &amp; Web WIP</strong>
+            </div>
+          </div>
+
+          <!-- Komunitas & Organisasi -->
+          <div class="org-box glass-prism">
+            <div class="org-header">
+              <small>Komunitas &amp; Organisasi yang Pernah Diikuti</small>
+            </div>
+            <div class="org-list">
+              <div class="org-item">
+                <span class="org-icon">✦</span>
+                <div>
+                  <strong>Ruang Edit</strong>
+                  <span>Komunitas Kreatif &amp; Editing</span>
+                </div>
+              </div>
+              <div class="org-item">
+                <span class="org-icon">✦</span>
+                <div>
+                  <strong>RiyadhTV Crew</strong>
+                  <span>Tim Produksi &amp; Live Broadcast Kajian</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-actions">
+            <a href="#contact" class="btn btn-primary">Diskusi Proyek →</a>
+            <button type="button" id="openProfileFromAbout" class="btn btn-ghost">Buka Pop-Up Profil</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section section-alt scroll-section reveal-section">
+      <div class="container">
+        <p class="eyebrow">What I Do</p>
+        <h2>Services</h2>
+        <div class="services-grid">
+          <article class="service-card glass-prism scroll-up-graphic-card">
+            <div class="icon-box">DP</div>
+            <h3>Poster &amp; Desain Grafis</h3>
+            <p>Publikasi kajian, kampanye visual, dan materi promosi dengan tipografi tegas.</p>
+          </article>
+          <article class="service-card glass-prism scroll-up-graphic-card">
+            <div class="icon-box">ED</div>
+            <h3>Kalender, Album &amp; Sertifikat</h3>
+            <p>Tata letak multi-halaman, koordinasi materi, serta QC siap cetak untuk institusi.</p>
+          </article>
+          <article class="service-card glass-prism scroll-up-graphic-card">
+            <div class="icon-box">LV</div>
+            <h3>Editing &amp; Live Kajian</h3>
+            <p>Kameramen live streaming kajian, dokumentasi foto (Lr), dan editing video (CapCut).</p>
+          </article>
+          <article class="service-card glass-prism scroll-up-graphic-card">
+            <div class="icon-box">WB</div>
+            <h3>Web Prototype (WIP)</h3>
+            <p>Wireframe Figma &amp; implementasi VS Code untuk umroh, lomba sekolah, dan absensi kajian.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials / Collaboration Notes -->
+    <section class="section scroll-section reveal-section">
+      <div class="container">
+        <p class="eyebrow">Workflow Highlights</p>
+        <h2>What Collaborators Say</h2>
+        <div class="testimonials-grid">
+          <article class="quote-card glass-prism scroll-up-graphic-card">
+            <div class="quote-head">
+              <span class="avatar-mini">PK</span>
+              <div>
+                <strong>Panitia Kajian</strong>
+                <small>Live Streaming &amp; Publikasi</small>
+              </div>
+            </div>
+            <p>"Framing kamera stabil selama acara berlangsung, poster rilis tepat waktu, dan klip kajian rapi."</p>
+            <div class="stars">★★★★★</div>
+          </article>
+          <article class="quote-card glass-prism scroll-up-graphic-card">
+            <div class="quote-head">
+              <span class="avatar-mini">TS</span>
+              <div>
+                <strong>Tim Sekolah &amp; Angkatan</strong>
+                <small>Kalender &amp; Buku Album</small>
+              </div>
+            </div>
+            <p>"Alur pengumpulan foto dan revisi terkoordinasi, hasil layout konsisten sampai tahap cetak."</p>
+            <div class="stars">★★★★★</div>
+          </article>
+          <article class="quote-card glass-prism scroll-up-graphic-card">
+            <div class="quote-head">
+              <span class="avatar-mini">DW</span>
+              <div>
+                <strong>Divisi Kegiatan</strong>
+                <small>Sertifikat &amp; Dokumentasi</small>
+              </div>
+            </div>
+            <p>"Format sertifikat seragam, warna dokumentasi terjaga, dan mudah diarsipkan."</p>
+            <div class="stars">★★★★★</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner reveal-section">
+      <div class="container cta-inner glass-prism">
+        <div>
+          <h2>Let's Work Together</h2>
+          <p>Terbuka untuk posisi kreatif, media/live kajian, koordinasi proyek, atau kolaborasi web prototipe.</p>
+        </div>
+        <a href="#contact" class="btn btn-primary">Get in Touch →</a>
+      </div>
+    </section>
+
+    <!-- Contact Me (Unified Icon-Only Social Channels) -->
+    <section id="contact" class="section scroll-section reveal-section">
+      <div class="container">
+        <p class="eyebrow">Get in Touch</p>
+        <h2>Contact Me</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item glass-prism contact-social-panel">
+              <small>Hubungi &amp; Kunjungi Kanal Resmi</small>
+              <p class="contact-social-sub">Pilih ikon di bawah untuk langsung terhubung ke akun resmi Akmal Project.</p>
+              <div class="social-icon-bar social-icon-bar-lg" aria-label="Kanal Kontak Resmi">
+                <a href="https://wa.me/628138995093" target="_blank" rel="noopener" class="social-logo-btn social-wa" aria-label="WhatsApp" data-tooltip="WhatsApp">
+                  <svg><use href="#icon-whatsapp" /></svg>
+                </a>
+                <button type="button" class="social-logo-btn social-ig ig-picker-trigger" aria-label="Instagram" data-tooltip="Instagram">
+                  <svg><use href="#icon-instagram" /></svg>
+                </button>
+                <a href="mailto:akmalproject24@gmail.com" class="social-logo-btn social-mail" aria-label="Email" data-tooltip="Email">
+                  <svg><use href="#icon-email" /></svg>
+                </a>
+                <a href="https://www.youtube.com/@akmal.project" target="_blank" rel="noopener" class="social-logo-btn social-yt" aria-label="YouTube" data-tooltip="YouTube">
+                  <svg><use href="#icon-youtube" /></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-item glass-prism">
+              <small>Location</small>
+              <strong>Bekasi, Jawa Barat</strong>
+            </div>
+
+            <div class="contact-item glass-prism">
+              <small>Availability</small>
+              <strong>Freelance · Fulltime · Kolaborasi · Tim Kreatif &amp; Media</strong>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form glass-prism">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Nama kamu / HRD / Instansi" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" placeholder="nama@perusahaan.com" required />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="4" placeholder="Ceritakan posisi atau kebutuhan proyek..." required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Send Message via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer reveal-section">
+    <div class="container footer-inner">
+      <a href="#home" class="brand footer-brand">
+        <span class="brand-logo brand-logo-sm" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="rgba(15, 36, 74, 0.72)" stroke="url(#apBlueGold)" stroke-width="2.4" />
+            <path d="M18 45L28.5 18L36 37" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M22 36.5H33.5" stroke="url(#apGold)" stroke-width="3" stroke-linecap="round" />
+            <path d="M35.5 45V19H43C47.2 19 49.5 21.3 49.5 24.8C49.5 28.4 47.2 30.8 43 30.8H35.5" stroke="url(#apGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-title">AKMAL <span class="brand-gold">PROJECT</span></span>
+      </a>
+      <p>© 2026 Akmal Project · Muhammad Akmal. All rights reserved.</p>
+      <div class="social-icon-bar social-icon-bar-sm" aria-label="Media Sosial Footer">
+        <a href="https://wa.me/628138995093" target="_blank" rel="noopener" class="social-logo-btn social-wa" aria-label="WhatsApp" data-tooltip="WhatsApp">
+          <svg><use href="#icon-whatsapp" /></svg>
+        </a>
+        <button type="button" class="social-logo-btn social-ig ig-picker-trigger" aria-label="Instagram" data-tooltip="Instagram">
+          <svg><use href="#icon-instagram" /></svg>
+        </button>
+        <a href="mailto:akmalproject24@gmail.com" class="social-logo-btn social-mail" aria-label="Email" data-tooltip="Email">
+          <svg><use href="#icon-email" /></svg>
+        </a>
+        <a href="https://www.youtube.com/@akmal.project" target="_blank" rel="noopener" class="social-logo-btn social-yt" aria-label="YouTube" data-tooltip="YouTube">
+          <svg><use href="#icon-youtube" /></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll-Up Graphic Indicator / Back-to-Top -->
+  <button type="button" id="scrollUpDock" class="scroll-up-dock glass-prism" aria-label="Kembali ke atas">
+    <span class="dock-ring"></span>
+    <span class="dock-arrow">↑</span>
+    <span class="dock-text">Top</span>
+  </button>
+
+  <!-- Modal Case Study & View-Only Karya Preview -->
+  <dialog id="projectModal" class="modal modal-showcase glass-prism">
+    <button type="button" id="closeModal" class="popup-close-btn modal-top-close" aria-label="Tutup Preview">✕</button>
+    <article id="modalBody"></article>
+  </dialog>
+
+  <!-- Interactive Transparent-Background Profile Pop-Up Modal -->
+  <dialog id="profilePopupModal" class="profile-modal">
+    <div class="profile-popup-shell" id="profilePopupShell">
+      <button type="button" id="closeProfilePopup" class="popup-close-btn" aria-label="Tutup Pop-Up">✕</button>
+
+      <div class="popup-visual-col">
+        <div class="popup-aura-ring"></div>
+        <div class="popup-aura-glow"></div>
+        <img src="profile-akmal.png" alt="Muhammad Akmal Pop-Up Tanpa Background" class="popup-cutout-hero" />
+      </div>
+
+      <div class="popup-info-col glass-prism">
+        <span class="eyebrow">AKMAL PROJECT · PROFILE</span>
+        <h3>Muhammad Akmal</h3>
+        <p class="popup-role">Creative Designer · Kajian Live Cameraman · Media Coordinator</p>
+
+        <div class="popup-bio-grid">
+          <div>
+            <small>TTL</small>
+            <strong>Pangkalan Bun, 24 Juli 2002</strong>
+          </div>
+          <div>
+            <small>Lulusan</small>
+            <strong>Pondok Pesantren Imam Bukhari</strong>
+          </div>
+          <div>
+            <small>Komunitas &amp; Organisasi</small>
+            <strong>Ruang Edit · RiyadhTV Crew</strong>
+          </div>
+          <div>
+            <small>Domisili</small>
+            <strong>Bekasi, Indonesia</strong>
+          </div>
+        </div>
+
+        <!-- Unified Icon-Only Social Bar inside Pop-Up Profil -->
+        <div class="social-icon-bar" aria-label="Media Sosial Profil">
+          <a href="https://wa.me/628138995093" target="_blank" rel="noopener" class="social-logo-btn social-wa" aria-label="WhatsApp" data-tooltip="WhatsApp">
+            <svg><use href="#icon-whatsapp" /></svg>
+          </a>
+          <button type="button" class="social-logo-btn social-ig ig-picker-trigger" aria-label="Instagram" data-tooltip="Instagram">
+            <svg><use href="#icon-instagram" /></svg>
+          </button>
+          <a href="mailto:akmalproject24@gmail.com" class="social-logo-btn social-mail" aria-label="Email" data-tooltip="Email">
+            <svg><use href="#icon-email" /></svg>
+          </a>
+          <a href="https://www.youtube.com/@akmal.project" target="_blank" rel="noopener" class="social-logo-btn social-yt" aria-label="YouTube" data-tooltip="YouTube">
+            <svg><use href="#icon-youtube" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Quick 2-Account Instagram Picker Pop-Up -->
+  <dialog id="igPickerModal" class="ig-picker-modal glass-prism">
+    <button type="button" id="closeIgPicker" class="popup-close-btn modal-top-close" aria-label="Tutup Pilihan Instagram">✕</button>
+    <div class="ig-picker-head">
+      <span class="ig-picker-badge">
+        <svg><use href="#icon-instagram" /></svg>
+      </span>
+      <div>
+        <small>AKMAL PROJECT · INSTAGRAM</small>
+        <h3>Pilih Akun Instagram</h3>
+      </div>
+    </div>
+    <p class="ig-picker-desc">Klik salah satu akun di bawah untuk langsung menuju halaman Instagram.</p>
+    <div class="ig-picker-list">
+      <a href="https://instagram.com/akmalproject_" target="_blank" rel="noopener" class="ig-account-card glass-prism">
+        <span class="ig-acc-icon">
+          <svg><use href="#icon-instagram" /></svg>
+        </span>
+        <span class="ig-acc-copy">
+          <strong>Akmal Project</strong>
+          <span>Portofolio &amp; Showcase Karya</span>
+        </span>
+        <span class="ig-acc-arrow">↗</span>
+      </a>
+      <a href="https://instagram.com/24kmlll__" target="_blank" rel="noopener" class="ig-account-card glass-prism">
+        <span class="ig-acc-icon ig-acc-personal">
+          <svg><use href="#icon-instagram" /></svg>
+        </span>
+        <span class="ig-acc-copy">
+          <strong>Akun Personal</strong>
+          <span>Aktivitas &amp; Profil Pribadi</span>
+        </span>
+        <span class="ig-acc-arrow">↗</span>
+      </a>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

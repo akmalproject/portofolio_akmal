@@ -1,0 +1,819 @@
+const PROJECTS = [
+  {
+    title: "Poster & Desain Grafis",
+    category: "design",
+    status: "Ready",
+    previewType: "posters",
+    previewLabel: "2 Karya · View-Only",
+    viewOnly: true,
+    tools: ["Canva", "PixelLab"],
+    summary: "Poster kajian, publikasi acara, dan materi promosi dengan hierarki tipografi yang jelas.",
+    context: "Kebutuhan publikasi kajian dan informasi kegiatan yang cepat dipindai di media sosial maupun cetak.",
+    process: "Menyusun komposisi judul, kontras warna, serta ekspor ukuran siap pakai.",
+    result: "Aset visual konsisten dan siap rilis.",
+    items: [
+      {
+        label: "Poster Karya 1",
+        embedUrl: "https://drive.google.com/file/d/1b7YG-ce9-XsNj2wPrPblziEXOlhhX6pd/preview",
+        thumbUrl: "https://drive.google.com/thumbnail?id=1b7YG-ce9-XsNj2wPrPblziEXOlhhX6pd&sz=w600",
+        openUrl: "https://drive.google.com/file/d/1b7YG-ce9-XsNj2wPrPblziEXOlhhX6pd/view?usp=drive_link"
+      },
+      {
+        label: "Poster Karya 2",
+        embedUrl: "https://drive.google.com/file/d/1XMv5cK1KJyQUcKesDSvO-yg-5XmFc_7J/preview",
+        thumbUrl: "https://drive.google.com/thumbnail?id=1XMv5cK1KJyQUcKesDSvO-yg-5XmFc_7J&sz=w600",
+        openUrl: "https://drive.google.com/file/d/1XMv5cK1KJyQUcKesDSvO-yg-5XmFc_7J/view?usp=drive_link"
+      }
+    ]
+  },
+  {
+    title: "Kalender, Buku Album & Sertifikat",
+    category: "design",
+    status: "Ready",
+    previewType: "editorial",
+    previewLabel: "2 Folder · View-Only",
+    viewOnly: true,
+    tools: ["Canva", "Lightroom"],
+    summary: "Tata letak kalender, buku album kenangan, dan sertifikat institusi dengan alur revisi terukur.",
+    context: "Produksi cetak yang melibatkan banyak materi foto, data peserta, serta pengecekan akhir.",
+    process: "Mengatur grid multi-halaman, penyamaan tone foto, koordinasi materi, dan QC pra-cetak.",
+    result: "Dokumen final rapi dan siap naik cetak.",
+    items: [
+      {
+        label: "Koleksi Folder 1",
+        embedUrl: "https://drive.google.com/embeddedfolderview?id=1zOeBRcPQl0d-D3ZlLLP2IuLyvURt_o5j#grid",
+        openUrl: "https://drive.google.com/drive/folders/1zOeBRcPQl0d-D3ZlLLP2IuLyvURt_o5j?usp=drive_link"
+      },
+      {
+        label: "Koleksi Folder 2",
+        embedUrl: "https://drive.google.com/embeddedfolderview?id=1ja44TCQayAPsFiT3X3tKZK9tNEftvq0i#grid",
+        openUrl: "https://drive.google.com/drive/folders/1ja44TCQayAPsFiT3X3tKZK9tNEftvq0i?usp=drive_link"
+      }
+    ]
+  },
+  {
+    title: "Editing Video Kajian",
+    category: "media",
+    status: "Ready",
+    previewType: "video-folder",
+    previewLabel: "Galeri Video · View-Only",
+    viewOnly: true,
+    tools: ["CapCut"],
+    summary: "Penyuntingan rekaman kajian menjadi klip ringkas dan arsip berdurasi penuh.",
+    context: "Kebutuhan distribusi ulang materi kajian agar nyaman disimak di berbagai perangkat.",
+    process: "Pemotongan pacing, perapian transisi, penyeimbangan audio, dan subtitle.",
+    result: "Hasil tayang lebih terstruktur dan mudah dibagikan.",
+    items: [
+      {
+        label: "Galeri Video Kajian",
+        embedUrl: "https://drive.google.com/embeddedfolderview?id=11WpiGkuak9XQ3hB6ZjM-7aRcyUCvccLs#grid",
+        openUrl: "https://drive.google.com/drive/folders/11WpiGkuak9XQ3hB6ZjM-7aRcyUCvccLs?usp=sharing"
+      }
+    ]
+  },
+  {
+    title: "Kameramen Live Streaming Kajian",
+    category: "media",
+    status: "Experienced",
+    previewType: "youtube-live",
+    previewLabel: "YouTube Live",
+    viewOnly: false,
+    tools: ["Live Camera", "Lightroom"],
+    summary: "Pengambilan gambar siaran langsung kajian serta dokumentasi foto pasca-acara.",
+    context: "Siaran acara berdurasi panjang yang menuntut stabilitas framing dan ketepatan momen.",
+    process: "Menjaga komposisi pembicara, antisipasi cahaya, serta color grading dokumentasi.",
+    result: "Alur siaran terjaga dan arsip foto tertata.",
+    thumbUrl: "https://i.ytimg.com/vi/HQlfdRpzZxU/hqdefault.jpg",
+    items: [
+      {
+        label: "Tonton Live Kajian",
+        embedUrl: "https://www.youtube.com/embed/HQlfdRpzZxU?rel=0",
+        openUrl: "https://www.youtube.com/live/HQlfdRpzZxU?si=AcKhWPwjv-vnzm5n"
+      }
+    ]
+  },
+  {
+    title: "Website Umroh",
+    category: "web",
+    status: "View-Only Preview",
+    previewType: "web-readonly",
+    previewLabel: "View-Only",
+    viewOnly: true,
+    readonlyWeb: true,
+    urlDisplay: "akmal-project · preview-umroh",
+    liveUrl: "https://ali-tour.vercel.app/",
+    tools: ["Figma", "VS Code"],
+    summary: "Landing page paket keberangkatan umroh, itinerary, dan alur konsultasi jamaah (mode lihat saja).",
+    context: "Eksplorasi struktur informasi perjalanan ibadah yang ringkas dan mudah dipahami.",
+    process: "Wireframe di Figma lalu implementasi bertahap di VS Code hingga tahap pratinjau.",
+    result: "Tampilan website dapat dilihat langsung dalam mode preview tanpa akses klik eksternal.",
+    items: [
+      {
+        label: "Preview Website Umroh",
+        embedUrl: "https://ali-tour.vercel.app/",
+        readonlyWeb: true
+      }
+    ]
+  },
+  {
+    title: "Website Lomba Internal Sekolah",
+    category: "web",
+    status: "View-Only Preview",
+    previewType: "web-readonly",
+    previewLabel: "View-Only",
+    viewOnly: true,
+    readonlyWeb: true,
+    urlDisplay: "akmal-project · preview-lomba",
+    liveUrl: "https://musabaqah-tahta-tuh.vercel.app/",
+    tools: ["Figma", "VS Code"],
+    summary: "Portal informasi cabang lomba, jadwal, dan alur pendaftaran peserta internal sekolah (mode lihat saja).",
+    context: "Mempermudah panitia dan siswa mengakses aturan serta jadwal kegiatan musabaqah.",
+    process: "Pemetaan alur navigasi, desain komponen halaman, dan penyusunan tampilan responsif.",
+    result: "Portal lomba tampil informatif dan dapat dilihat langsung dalam mode preview non-interaktif.",
+    items: [
+      {
+        label: "Preview Website Lomba",
+        embedUrl: "https://musabaqah-tahta-tuh.vercel.app/",
+        readonlyWeb: true
+      }
+    ]
+  },
+  {
+    title: "Web Apk Absensi Kajian",
+    category: "web",
+    status: "WIP / Learning",
+    previewType: "web-image",
+    previewLabel: "Dashboard UI",
+    viewOnly: false,
+    urlDisplay: "kajian-ilmiyyah · absensi",
+    imageSrc: "absensi-kajian.jpg",
+    tools: ["Figma", "VS Code"],
+    summary: "Aplikasi web pencatatan kehadiran peserta kajian, manajemen pertemuan, data guru, dan laporan.",
+    context: "Kebutuhan pencatatan kehadiran PTK yang cepat dan terpantau saat sesi kajian berlangsung.",
+    process: "Merancang dashboard ringkasan hadir/izin/sakit/alpa serta alur manajemen sesi kajian.",
+    result: "Antarmuka dashboard aktif; pengembangan berlanjut pada ekspor laporan otomatis.",
+    items: [
+      {
+        label: "Preview Dashboard Absensi",
+        imageSrc: "absensi-kajian.jpg"
+      }
+    ]
+  }
+];
+
+const SKILLS = [
+  {
+    name: "Canva",
+    key: "canva",
+    level: "Core",
+    percent: 85,
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32.4 30.8C30.4 33.9 27 36.2 22.9 36.2C16.7 36.2 12.6 31.3 12.6 24.4C12.6 16.9 17.5 11.4 24.2 11.4C28.1 11.4 31.4 13.4 32.5 16.4C33 17.7 32.1 19 30.8 19.3C29.4 19.6 28.4 18.7 27.9 17.6C27.2 16 25.8 15.2 24.1 15.2C19.9 15.2 17.2 19 17.2 24.2C17.2 29.1 19.8 32.3 23.6 32.3C26.1 32.3 28.2 30.8 29.5 28.7C30.2 27.5 31.6 27.3 32.5 28C33.3 28.6 33.2 29.6 32.4 30.8Z" fill="#FFFFFF"/>
+        <circle cx="33.5" cy="14" r="2.2" fill="#FEF08A"/>
+      </svg>`
+  },
+  {
+    name: "PixelLab",
+    key: "pixellab",
+    level: "Core",
+    percent: 80,
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 37V11H26.2C31.8 11 35.4 14.2 35.4 19.2C35.4 24.2 31.8 27.5 26.2 27.5H20.6V37H15ZM20.6 22.7H25.7C28.4 22.7 29.9 21.3 29.9 19.2C29.9 17.1 28.4 15.7 25.7 15.7H20.6V22.7Z" fill="#FFFFFF"/>
+        <rect x="29" y="29" width="7" height="7" rx="1.8" fill="#FDE68A"/>
+        <rect x="24" y="32" width="4" height="4" rx="1" fill="#93C5FD"/>
+      </svg>`
+  },
+  {
+    name: "Lightroom",
+    key: "lightroom",
+    level: "Core",
+    percent: 75,
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="24" y="32" text-anchor="middle" fill="#38BDF8" font-family="Montserrat, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">Lr</text>
+      </svg>`
+  },
+  {
+    name: "CapCut",
+    key: "capcut",
+    level: "Core",
+    percent: 85,
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 16.5L36 29.5C37.2 30.2 37.2 31.9 36 32.6L32 34.8C30.8 35.4 29.3 35.3 28.2 34.6L11 24.4" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 31.5L36 18.5C37.2 17.8 37.2 16.1 36 15.4L32 13.2C30.8 12.6 29.3 12.7 28.2 13.4L11 23.6" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`
+  },
+  {
+    name: "Figma",
+    key: "figma",
+    level: "Growing",
+    percent: 70,
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 10H24V20H18C15.2 20 13 17.8 13 15C13 12.2 15.2 10 18 10Z" fill="#F24E1E"/>
+        <path d="M24 10H30C32.8 10 35 12.2 35 15C35 17.8 32.8 20 30 20H24V10Z" fill="#FF7262"/>
+        <path d="M18 20H24V30H18C15.2 30 13 27.8 13 25C13 22.2 15.2 20 18 20Z" fill="#A259FF"/>
+        <circle cx="29.5" cy="25" r="5" fill="#1ABCFE"/>
+        <path d="M18 30H24V35C24 37.8 21.8 40 19 40C16.2 40 14 37.8 14 35C14 32.2 15.8 30 18 30Z" fill="#0ACF83"/>
+      </svg>`
+  },
+  {
+    name: "VS Code",
+    key: "vscode",
+    level: "Growing",
+    percent: 65,
+    svg: `
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M33.8 9.2L18.2 23.8L12.6 19.4L9.5 21.2V26.8L12.6 28.6L18.2 24.2L33.8 38.8L38.8 36.2V11.8L33.8 9.2Z" fill="#29B6F6"/>
+        <path d="M33.8 9.2L18.2 23.8L33.8 38.8V9.2Z" fill="#0288D1"/>
+        <path d="M33.8 16.8L25.4 24L33.8 31.2V16.8Z" fill="#0A1B38"/>
+      </svg>`
+  }
+];
+
+const projectsGrid = document.getElementById("projectsGrid");
+const skillsGrid = document.getElementById("skillsGrid");
+const skillsChartBars = document.getElementById("skillsChartBars");
+const modal = document.getElementById("projectModal");
+const modalBody = document.getElementById("modalBody");
+const profileModal = document.getElementById("profilePopupModal");
+const profileShell = document.getElementById("profilePopupShell");
+const igPickerModal = document.getElementById("igPickerModal");
+const toast = document.getElementById("toast");
+const navbar = document.getElementById("navbar");
+const scrollUpDock = document.getElementById("scrollUpDock");
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function renderSkills() {
+  skillsChartBars.innerHTML = SKILLS.map((s) => `
+    <div class="chart-col">
+      <div class="skill-logo-3d skill-logo-sm logo-${s.key}" aria-hidden="true">${s.svg}</div>
+      <div class="chart-col-track">
+        <div class="chart-col-fill" data-target="${s.percent}" style="--val:${s.percent}%">
+          <span>${s.percent}%</span>
+        </div>
+      </div>
+      <span class="chart-col-label">${s.name}</span>
+    </div>
+  `).join("");
+
+  skillsGrid.innerHTML = SKILLS.map((s, idx) => `
+    <article class="skill-card glass-prism scroll-up-graphic-card reveal-item" style="--reveal-delay:${idx * 70}ms">
+      <div class="skill-logo-3d logo-${s.key}" aria-hidden="true">${s.svg}</div>
+      <div class="skill-card-content">
+        <div class="skill-top">
+          <strong>${s.name}</strong>
+          <span>${s.level} · ${s.percent}%</span>
+        </div>
+        <div class="progress">
+          <div data-target="${s.percent}" style="width:${s.percent}%"></div>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function buildSemi3DPreview(p) {
+  if (p.previewType === "posters") {
+    const first = p.items[0];
+    const second = p.items[1];
+    return `
+      <div class="poster-deck-3d">
+        <div class="poster-sheet sheet-a">
+          <img src="${first.thumbUrl}" alt="Preview Poster 1" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="poster-fallback" style="display:none">
+            <span>POSTER 01</span>
+            <strong>Desain Publikasi Kajian</strong>
+          </div>
+        </div>
+        <div class="poster-sheet sheet-b">
+          <img src="${second.thumbUrl}" alt="Preview Poster 2" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="poster-fallback" style="display:none">
+            <span>POSTER 02</span>
+            <strong>Desain Grafis &amp; Promo</strong>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (p.previewType === "editorial") {
+    const folder1 = p.items[0];
+    const folder2 = p.items[1];
+    return `
+      <div class="mockup-3d drive-dual-mock">
+        <div class="browser-chrome">
+          <span class="browser-dot d1"></span>
+          <span class="browser-dot d2"></span>
+          <span class="browser-dot d3"></span>
+          <span class="browser-url">🔒 2 Koleksi Karya · Google Drive</span>
+        </div>
+        <div class="drive-dual-grid">
+          <div class="drive-mini-pane">
+            <span class="drive-pane-tag">Folder 1</span>
+            <iframe src="${folder1.embedUrl}" title="Preview ${folder1.label}" class="mini-drive-iframe" loading="lazy" tabindex="-1"></iframe>
+            <div class="mini-readonly-shield" aria-hidden="true"></div>
+          </div>
+          <div class="drive-mini-pane">
+            <span class="drive-pane-tag">Folder 2</span>
+            <iframe src="${folder2.embedUrl}" title="Preview ${folder2.label}" class="mini-drive-iframe" loading="lazy" tabindex="-1"></iframe>
+            <div class="mini-readonly-shield" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (p.previewType === "video-folder") {
+    const vidFolder = p.items[0];
+    return `
+      <div class="mockup-3d drive-video-mock">
+        <div class="browser-chrome">
+          <span class="browser-dot d1"></span>
+          <span class="browser-dot d2"></span>
+          <span class="browser-dot d3"></span>
+          <span class="browser-url">▶ Galeri Video Kajian · Drive</span>
+        </div>
+        <div class="browser-viewport drive-viewport-live">
+          <iframe src="${vidFolder.embedUrl}" title="Preview ${p.title}" class="mini-drive-iframe-wide" loading="lazy" tabindex="-1"></iframe>
+          <div class="drive-video-badge-wrap" aria-hidden="true">
+            <span class="play-prism-btn play-prism-sm">▶</span>
+          </div>
+          <div class="mini-readonly-shield" aria-hidden="true"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (p.previewType === "youtube-live") {
+    return `
+      <div class="mockup-3d">
+        <img src="${p.thumbUrl}" alt="Preview Live Streaming Kajian" class="yt-thumb-img" loading="lazy"
+          onerror="this.style.display='none';" />
+        <div class="yt-overlay">
+          <span class="live-dot-badge">● LIVE REPLAY</span>
+          <span class="play-prism-btn">▶</span>
+        </div>
+      </div>
+    `;
+  }
+
+  if (p.previewType === "web-readonly") {
+    return `
+      <div class="mockup-3d browser-mock">
+        <div class="browser-chrome">
+          <span class="browser-dot d1"></span>
+          <span class="browser-dot d2"></span>
+          <span class="browser-dot d3"></span>
+          <span class="browser-url">🔒 ${p.urlDisplay}</span>
+        </div>
+        <div class="browser-viewport">
+          <iframe src="${p.liveUrl}" title="Preview ${p.title}" class="mini-live-iframe" loading="lazy" sandbox="allow-scripts allow-same-origin" tabindex="-1"></iframe>
+          <div class="mini-readonly-shield" aria-hidden="true"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Local image dashboard (Web Apk Absensi Kajian)
+  return `
+    <div class="mockup-3d browser-mock">
+      <div class="browser-chrome">
+        <span class="browser-dot d1"></span>
+        <span class="browser-dot d2"></span>
+        <span class="browser-dot d3"></span>
+        <span class="browser-url">${p.urlDisplay}</span>
+      </div>
+      <div class="browser-viewport">
+        <img src="${p.imageSrc}" alt="Preview ${p.title}" class="local-preview-img" loading="lazy" />
+      </div>
+    </div>
+  `;
+}
+
+function openProjectModal(item) {
+  const firstItem = item.items[0];
+  const hasMultiple = item.items.length > 1;
+
+  const tabsHtml = hasMultiple
+    ? `<div class="viewer-tabs">
+        ${item.items
+          .map(
+            (sub, idx) =>
+              `<button type="button" class="viewer-tab-btn ${idx === 0 ? "active" : ""}" data-sub-index="${idx}">${sub.label}</button>`
+          )
+          .join("")}
+      </div>`
+    : "";
+
+  const isReadonlyWeb = Boolean(firstItem.readonlyWeb || item.readonlyWeb);
+
+  const viewerContentHtml = firstItem.imageSrc
+    ? `<img id="modalViewerImg" src="${firstItem.imageSrc}" alt="${item.title}" />`
+    : isReadonlyWeb
+      ? `<div class="readonly-web-scroller">
+          <iframe id="modalViewerFrame" class="readonly-web-iframe" src="${firstItem.embedUrl}" title="${item.title} (View-Only)" sandbox="allow-scripts allow-same-origin" tabindex="-1" loading="lazy"></iframe>
+          <div class="viewer-readonly-shield" aria-hidden="true"></div>
+        </div>
+        <span class="readonly-floating-hint">🔒 Preview Lihat Saja · Klik &amp; WhatsApp Dinonaktifkan · Scroll untuk melihat</span>`
+      : `<iframe id="modalViewerFrame" src="${firstItem.embedUrl}" title="${item.title}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+
+  const actionLinksHtml = item.items
+    .filter((sub) => sub.openUrl)
+    .map(
+      (sub) =>
+        `<a href="${sub.openUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Buka ${sub.label} ↗</a>`
+    )
+    .join("");
+
+  const viewOnlyText = isReadonlyWeb
+    ? "🔒 Mode Lihat Saja (Klik &amp; Link Dinonaktifkan)"
+    : "🔒 Mode Lihat Saja (View-Only)";
+
+  modalBody.innerHTML = `
+    <div class="modal-meta-row">
+      <small>${item.status} · ${item.tools.join(" · ")}</small>
+      ${item.viewOnly ? `<span class="view-only-badge">${viewOnlyText}</span>` : ""}
+    </div>
+    <h3>${item.title}</h3>
+    ${tabsHtml}
+    <div class="viewer-frame-wrap ${isReadonlyWeb ? "is-readonly-web" : ""}">${viewerContentHtml}</div>
+    <div class="modal-details-grid">
+      <div class="modal-detail-box">
+        <strong>Context</strong>
+        <span>${item.context}</span>
+      </div>
+      <div class="modal-detail-box">
+        <strong>Process</strong>
+        <span>${item.process}</span>
+      </div>
+      <div class="modal-detail-box">
+        <strong>Result</strong>
+        <span>${item.result}</span>
+      </div>
+    </div>
+    <div class="modal-links-row">
+      ${actionLinksHtml}
+      <button type="button" id="closeModalFooterBtn" class="btn btn-ghost btn-sm">Tutup Preview</button>
+    </div>
+  `;
+
+  // Wire viewer switcher tabs (e.g., Poster 1/2 or Folder 1/2)
+  modalBody.querySelectorAll(".viewer-tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      modalBody.querySelectorAll(".viewer-tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const sub = item.items[Number(btn.dataset.subIndex)];
+      const frame = document.getElementById("modalViewerFrame");
+      if (frame && sub.embedUrl) {
+        frame.src = sub.embedUrl;
+      }
+    });
+  });
+
+  const footerClose = document.getElementById("closeModalFooterBtn");
+  if (footerClose) {
+    footerClose.addEventListener("click", () => modal.close());
+  }
+
+  modal.showModal();
+}
+
+function renderProjects(filter = "all") {
+  const list = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  projectsGrid.innerHTML = list.map((p, i) => `
+    <article class="project-card glass-prism scroll-up-graphic-card reveal-item" data-index="${i}" style="--reveal-delay:${i * 75}ms">
+      <div class="project-stage-3d">
+        <div class="project-stage-top">
+          <span class="status-pill">${p.status}</span>
+          <span class="preview-kind-pill">${p.previewLabel}</span>
+        </div>
+        <div class="stage-3d-viewport">
+          ${buildSemi3DPreview(p)}
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>${p.title}</h3>
+        <p>${p.summary}</p>
+        <div class="badges">
+          ${p.tools.map((t) => `<span class="badge">${t}</span>`).join("")}
+        </div>
+        <div class="project-foot-row">
+          <span class="view-link">Lihat Preview Karya →</span>
+          ${p.viewOnly ? '<span class="view-only-tag">View-Only</span>' : ""}
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  projectsGrid.querySelectorAll(".project-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const item = list[Number(card.dataset.index)];
+      openProjectModal(item);
+    });
+
+    // Subtle dynamic 3D tilt on card hover
+    card.addEventListener("mousemove", (e) => {
+      if (window.innerWidth <= 860) return;
+      const stage = card.querySelector(".mockup-3d");
+      if (!stage) return;
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      stage.style.transform = `rotateX(${-y * 12}deg) rotateY(${x * 14}deg) translateY(-6px) scale(1.04)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      const stage = card.querySelector(".mockup-3d");
+      if (stage) stage.style.transform = "";
+    });
+  });
+}
+
+// Filter Tabs
+document.querySelectorAll(".tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderProjects(btn.dataset.filter);
+  });
+});
+
+// Case Study Modal close (and reset iframe playback when closing YouTube/Drive)
+function closeProjectModal() {
+  modal.close();
+  modalBody.innerHTML = "";
+}
+document.getElementById("closeModal").addEventListener("click", closeProjectModal);
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) closeProjectModal();
+});
+modal.addEventListener("cancel", () => {
+  modalBody.innerHTML = "";
+});
+
+// Unified Instagram 2-Account Picker Pop-Up
+document.querySelectorAll(".ig-picker-trigger").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (!igPickerModal.open) {
+      igPickerModal.showModal();
+    }
+  });
+});
+
+document.getElementById("closeIgPicker").addEventListener("click", () => igPickerModal.close());
+igPickerModal.addEventListener("click", (e) => {
+  if (e.target === igPickerModal) igPickerModal.close();
+});
+igPickerModal.querySelectorAll(".ig-account-card").forEach((link) => {
+  link.addEventListener("click", () => igPickerModal.close());
+});
+
+// Transparent-Background Profile Pop-Up Modal
+function openProfilePopup() {
+  if (!profileModal.open) {
+    profileModal.showModal();
+  }
+}
+
+[
+  "openProfilePopupBtn",
+  "openProfileBtnNav",
+  "openProfileFromAbout",
+  "heroProfileTrigger",
+  "aboutProfileTrigger"
+].forEach((id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener("click", openProfilePopup);
+  el.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openProfilePopup();
+    }
+  });
+});
+
+document.getElementById("closeProfilePopup").addEventListener("click", () => profileModal.close());
+profileModal.addEventListener("click", (e) => {
+  if (e.target === profileModal) profileModal.close();
+});
+
+// Interactive 3D tilt inside Profile Pop-Up Modal
+profileModal.addEventListener("mousemove", (e) => {
+  if (window.innerWidth <= 860) return;
+  const rect = profileShell.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width - 0.5;
+  const y = (e.clientY - rect.top) / rect.height - 0.5;
+  profileShell.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+});
+
+profileModal.addEventListener("mouseleave", () => {
+  profileShell.style.transform = "none";
+});
+
+// Hero Cutout Subtle Interactive 3D Tilt
+const heroStage = document.getElementById("heroProfileTrigger");
+if (heroStage) {
+  heroStage.addEventListener("mousemove", (e) => {
+    if (window.innerWidth <= 860) return;
+    const rect = heroStage.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    heroStage.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 7}deg)`;
+  });
+  heroStage.addEventListener("mouseleave", () => {
+    heroStage.style.transform = "";
+  });
+}
+
+// Contact Form -> WhatsApp ready (without exposing raw phone number)
+document.getElementById("contactForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const formData = new FormData(e.target);
+  const name = (formData.get("name") || "").toString().trim();
+  const email = (formData.get("email") || "").toString().trim();
+  const message = (formData.get("message") || "").toString().trim();
+  const waText = encodeURIComponent(`Halo Akmal Project, saya ${name} (${email}).\n\n${message}`);
+  window.open(`https://wa.me/628138995093?text=${waText}`, "_blank", "noopener");
+  showToast("Mengarahkan pesan ke WhatsApp Akmal Project...");
+  e.target.reset();
+});
+
+// Mobile Nav Toggle
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// =========================================================
+// Scroll-Up Design Graphics Engine
+// =========================================================
+let lastScrollY = window.scrollY;
+let scrollUpHideTimer = null;
+let lastChartReplay = 0;
+
+function replayVisibleDesignGraphics() {
+  const now = Date.now();
+  if (now - lastChartReplay < 1400) return;
+  lastChartReplay = now;
+
+  const chartPanel = document.querySelector(".design-chart-panel");
+  if (chartPanel) {
+    const rect = chartPanel.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      chartPanel.classList.remove("graphic-surge");
+      void chartPanel.offsetWidth;
+      chartPanel.classList.add("graphic-surge");
+
+      const fills = chartPanel.querySelectorAll(".chart-col-fill");
+      fills.forEach((fill) => {
+        fill.style.setProperty("--val", "8%");
+      });
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          fills.forEach((fill) => {
+            fill.style.setProperty("--val", fill.dataset.target + "%");
+          });
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll(".scroll-up-graphic-card").forEach((card) => {
+    if (card === chartPanel) return;
+    const rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 60) {
+      card.classList.remove("graphic-surge");
+      void card.offsetWidth;
+      card.classList.add("graphic-surge");
+    }
+  });
+}
+
+function updateActiveNavLink() {
+  const sections = document.querySelectorAll("main section[id]");
+  const scrollPos = window.scrollY + 140;
+  let currentId = "home";
+
+  sections.forEach((sec) => {
+    if (scrollPos >= sec.offsetTop) {
+      currentId = sec.id;
+    }
+  });
+
+  document.querySelectorAll(".nav-links a").forEach((a) => {
+    const href = a.getAttribute("href");
+    a.classList.toggle("active", href === "#" + currentId);
+  });
+}
+
+window.addEventListener(
+  "scroll",
+  () => {
+    const currentY = window.scrollY;
+    const delta = currentY - lastScrollY;
+
+    navbar.classList.toggle("scrolled", currentY > 24);
+    scrollUpDock.classList.toggle("visible", currentY > 240);
+
+    if (delta < -5 && currentY > 90) {
+      document.body.classList.add("scrolling-up");
+      replayVisibleDesignGraphics();
+
+      clearTimeout(scrollUpHideTimer);
+      scrollUpHideTimer = setTimeout(() => {
+        document.body.classList.remove("scrolling-up");
+      }, 2800);
+    } else if (delta > 8 || currentY <= 60) {
+      document.body.classList.remove("scrolling-up");
+      clearTimeout(scrollUpHideTimer);
+    }
+
+    lastScrollY = currentY;
+    updateActiveNavLink();
+  },
+  { passive: true }
+);
+
+scrollUpDock.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// =========================================================
+// Gentle Scroll-Reveal for Subsequent Sections
+// =========================================================
+function initSoftScrollReveal() {
+  const sections = document.querySelectorAll(".reveal-section");
+  if (!sections.length) return;
+
+  sections.forEach((sec) => {
+    const items = sec.querySelectorAll(
+      ".design-chart-panel, .info-card, .org-box, .about-growth-note, .service-card, .quote-card, .contact-item, .contact-form"
+    );
+    items.forEach((el, idx) => {
+      el.classList.add("reveal-item");
+      el.style.setProperty("--reveal-delay", `${Math.min(idx * 75, 360)}ms`);
+    });
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    sections.forEach((sec) => sec.classList.add("is-visible"));
+    return;
+  }
+
+  document.documentElement.classList.add("js-reveal-ready");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.1,
+      rootMargin: "0px 0px -60px 0px"
+    }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", () => {
+      const id = anchor.getAttribute("href").slice(1);
+      const target = document.getElementById(id);
+      if (target && target.classList.contains("reveal-section")) {
+        target.classList.add("is-visible");
+      }
+    });
+  });
+}
+
+renderSkills();
+renderProjects();
+initSoftScrollReveal();
+updateActiveNavLink();
