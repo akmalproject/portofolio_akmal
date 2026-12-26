@@ -440,14 +440,19 @@ body.scrolling-up .sg-left-top svg {
   height: 100%;
 }
 
-.logo-orbit {
-  transform-origin: 32px 32px;
-  animation: slowSpin 14s linear infinite;
+.logo-play-tri {
+  transform-origin: 62px 83px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
 .brand:hover .brand-logo {
-  transform: scale(1.08) rotate(-4deg);
+  transform: translateY(-2px) scale(1.08);
   filter: drop-shadow(0 0 18px rgba(230, 190, 88, 0.65));
+}
+
+.brand:hover .logo-play-tri {
+  transform: translateX(3px) scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.9));
 }
 
 .brand-wordmark {
