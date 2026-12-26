@@ -75,6 +75,27 @@ const PROJECTS = [
     ]
   },
   {
+    title: "Video Profil Pondok",
+    category: "media",
+    status: "Ready",
+    previewType: "video-single",
+    previewLabel: "Video · View-Only",
+    viewOnly: true,
+    thumbImg: "preview-profil-pondok.jpg",
+    tools: ["CapCut", "Videografi"],
+    summary: "Produksi dan penyuntingan video profil pondok pesantren untuk memperkenalkan lingkungan, program, dan aktivitas santri.",
+    context: "Media perkenalan resmi pondok pesantren yang informatif, hangat, dan representatif untuk calon santri serta wali.",
+    process: "Pengambilan footage lingkungan & kegiatan santri, penyusunan alur cerita, color grading, serta penyuntingan audio-visual.",
+    result: "Video profil siap tayang untuk publikasi media sosial dan sosialisasi pondok.",
+    items: [
+      {
+        label: "Video Profil Pondok",
+        embedUrl: "https://drive.google.com/file/d/1oNNv9Pv_0nYaR8yLhlXIeKnkEMMeH7mH/preview",
+        openUrl: "https://drive.google.com/file/d/1oNNv9Pv_0nYaR8yLhlXIeKnkEMMeH7mH/view?usp=sharing"
+      }
+    ]
+  },
+  {
     title: "Kameramen Live Streaming Kajian",
     category: "media",
     status: "Experienced",
@@ -343,6 +364,19 @@ function buildSemi3DPreview(p) {
           <div class="drive-video-badge-wrap" aria-hidden="true">
             <span class="play-prism-btn play-prism-sm">▶</span>
           </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (p.previewType === "video-single") {
+    return `
+      <div class="mockup-3d">
+        <img src="${p.thumbImg}" alt="Preview ${p.title}" class="yt-thumb-img" loading="lazy" decoding="async"
+          onerror="this.style.display='none';" />
+        <div class="yt-overlay">
+          <span class="video-profile-badge">✦ VIDEO PROFIL</span>
+          <span class="play-prism-btn">▶</span>
         </div>
       </div>
     `;

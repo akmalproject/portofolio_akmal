@@ -1326,6 +1326,23 @@ body.scrolling-up .sg-left-top svg {
   letter-spacing: 0.06em;
 }
 
+.video-profile-badge {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(125deg, rgba(29, 78, 216, 0.92), rgba(184, 132, 30, 0.92));
+  border: 1px solid rgba(251, 227, 157, 0.55);
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
 /* Browser Window Mockup Semi-3D (Web Umroh, Lomba Sekolah, Absensi Kajian) */
 .browser-mock {
   display: flex;
